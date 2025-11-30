@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Property Value Enhancer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body{display:flex;align-items:center;justify-content:center;height:100vh;background:linear-gradient(180deg,#f3f7fb,#ffffff);margin:0;font-family:Inter, sans-serif;}
+    .login-panel{width:520px;padding:36px;border-radius:14px;background:#ffffff;box-shadow:0 12px 40px rgba(2,6,23,0.08)}
+    .login-panel h3{margin-top:0;font-size:26px;font-weight:700;color:#0b1b2b;margin-bottom:18px}
+    .login-panel form{display:flex;flex-direction:column;gap:14px}
+    .login-panel label{font-size:14px;font-weight:600;color:#0b1b2b}
+    .login-panel input{padding:12px;font-size:15px;border-radius:10px;border:1px solid #e6eef6}
+    .btn-login{background:#0b9444;color:white;border:0;padding:12px 26px;font-size:17px;border-radius:10px;font-weight:600;cursor:pointer;align-self:flex-end}
+    .captcha-row{display:flex;gap:8px;align-items:center}
+    .captcha-box{padding:10px 12px;border-radius:8px;background:#f1f8ff;border:1px solid #dbeeff;font-weight:700}
+    .small{font-size:13px;color:#6b7b86}
+    .refresh-captcha{background:transparent;border:1px solid #e6eef6;padding:8px;border-radius:8px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="login-panel">
+    <h3>Login</h3>
+    <form id="loginForm">
+      <div>
+        <label>Username</label>
+        <input id="loginUser" placeholder="Username" autocomplete="username" required>
+      </div>
+      <div>
+        <label>Password</label>
+        <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" required>
+      </div>
+
+      <!-- CAPTCHA: simple math challenge -->
+      <div>
+        <label>Prove you're human</label>
+        <div class="captcha-row">
+          <div id="captchaQuestion" class="captcha-box" aria-live="polite">3 + 4 = ?</div>
+          <input id="captchaAnswer" placeholder="Answer" style="padding:10px;border-radius:8px;border:1px solid #e6eef6;width:120px"/>
+          <button id="refreshCaptcha" type="button" class="refresh-captcha" title="New challenge">↻</button>
+        </div>
+        <div class="small" style="margin-top:8px">Solve the simple math to continue. This is a demo CAPTCHA for the hackathon.</div>
+      </div>
+
+      <button type="submit" class="btn-login">Login</button>
+    </form>
+  </div>
+
+  <script>
+    // Fixed credentials (unchanged): username = jagadeesh, password = 1234
+    const FIXED_USER = "jagadeesh";
+    const FIXED_PASS = "1234";
+
+    // Generate a simple math captcha challenge (addition or subtraction)
+    function generateCaptcha() {
+      const a = Math.floor(Math.random()*8) + 2; // 2..9
+      const b = Math.floor(Math.random()*8) + 1; // 1..8
+      const op = Math.random() < 0.5 ? "+" : "-";
+      const question = `${a} ${op} ${b} = ?`;
+      const answer = op === "+" ? (a + b) : (a - b);
+      return { question, answer };
+    }
+
+    let currentCaptcha = generateCaptcha();
+    const captchaQuestionEl = document.getElementById("captchaQuestion");
+    const captchaAnswerEl = document.getElementById("captchaAnswer");
+    const refreshBtn = document.getElementById("refreshCaptcha");
+
+    function renderCaptcha() {
+      currentCaptcha = generateCaptcha();
+      captchaQuestionEl.textContent = currentCaptcha.question;
+      captchaAnswerEl.value = "";
+      captchaAnswerEl.focus();
+    }
+
+    refreshBtn.addEventListener("click", renderCaptcha);
+
+    // init captcha on page load
+    renderCaptcha();
+
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const username = loginUser.value.trim();
+      const password = loginPass.value.trim();
+      const captchaVal = captchaAnswer.value.trim();
+
+      // quick checks
+      if (!username || !password) {
+        alert("Please enter username & password");
+        return;
+      }
+
+      // captcha check
+      if (!captchaVal || isNaN(Number(captchaVal))) {
+        alert("Please answer the captcha correctly.");
+        return;
+      }
+      if (Number(captchaVal) !== currentCaptcha.answer) {
+        alert("Captcha incorrect — try again.");
+        renderCaptcha();
+        return;
+      }
+
+      // credential check (fixed)
+      if (username === FIXED_USER && password === FIXED_PASS) {
+        localStorage.setItem("fedfps22.loggedInUser", username);
+        // redirect to main page
+        window.location.href = "index.html";
+      } else {
+        alert("Invalid username or password");
+        // refresh captcha after failed login attempt
+        renderCaptcha();
+      }
+    });
+  </script>
+</body>
+</html>

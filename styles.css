@@ -1,0 +1,81 @@
+:root{
+  --bg:#f7fbfc; --card:#fff; --muted:#7b8b95; --accent:#0b9444; --blue:#0b5fb8;
+  --panel-shadow: 0 12px 34px rgba(15,20,30,0.06);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#f3f7fb,#ffffff);color:#0b1b2b;min-height:100vh;}
+
+/* Header */
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;background:linear-gradient(90deg,#f6b66f,#f09b8b);border-radius:0 0 12px 12px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:44px;height:44px;background:#ffffff1a;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.brand h1{margin:0;font-size:18px;color:#062032}
+.tag{margin:0;color:#1b2c35;opacity:0.9;font-size:13px}
+.header-actions{display:flex;gap:8px;align-items:center}
+button{font-family:inherit}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.2);padding:8px 12px;border-radius:10px;cursor:pointer}
+.btn-outline{background:transparent;border:1px solid #e6eef6;padding:10px 14px;border-radius:10px;cursor:pointer}
+.btn-primary{background:var(--accent);color:#fff;border:0;padding:10px 14px;border-radius:10px;cursor:pointer}
+.btn-primary:hover{opacity:0.95}
+.btn-ghost:hover,.btn-outline:hover{opacity:0.9}
+
+/* main */
+main{max-width:1200px;margin:18px auto;padding:0 18px}
+.hero{display:flex;gap:24px;align-items:flex-start;margin-bottom:18px}
+.hero-left{flex:1}
+.hero-right{width:320px}
+.hero-card{background:var(--card);padding:14px;border-radius:10px;box-shadow:var(--panel-shadow)}
+.hero-cta{display:flex;gap:12px;margin-top:12px}
+.quick-stats{margin-top:12px;color:var(--muted)}
+
+/* cards and form */
+.card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--panel-shadow);margin-bottom:18px}
+.form-card h3{margin-top:0}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.field{display:flex;flex-direction:column}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;color:var(--muted);margin-bottom:6px}
+.field input[type="text"], .field input[type="number"], .field select{
+  padding:12px;border-radius:10px;border:1px solid #e6eef6;background:#fff;font-size:14px
+}
+.form-hint{margin-top:12px;color:var(--muted);font-size:14px}
+
+/* recommendations grid */
+.grid-output{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.recommendation-card{background:var(--card);border-radius:10px;padding:14px;border-left:6px solid #0b5fb8;box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+.summary-card{border-left-color:#0b9444}
+.rec-title{font-weight:800;font-size:18px;margin-bottom:8px}
+.rec-meta{color:var(--muted);margin-bottom:6px}
+.price-badge{background:#eaf7ed;padding:6px 8px;border-radius:8px;color:#0b5}
+
+/* pending list items */
+.pending-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:#fbfdff;margin-bottom:8px;border:1px solid #eef6fb}
+.pending-item .meta{color:var(--muted);font-size:13px}
+
+/* modal / overlay */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:flex-start;justify-content:center;padding:40px;z-index:9999}
+.panel{width:95%;max-width:980px;background:var(--card);border-radius:12px;overflow:auto;max-height:90vh;box-shadow:0 30px 80px rgba(2,6,23,0.2)}
+.panel-header{display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid #f1f6fa}
+.panel-body{padding:18px}
+.panel .btn-outline{padding:8px 10px}
+
+/* saved reports */
+.saved-section .recommendation-card{margin-bottom:10px}
+
+/* small */
+.small{font-size:13px;color:var(--muted)}
+.empty-state{padding:22px;border-radius:8px;border:1px dashed #eef6fb;background:#fbfdff;color:var(--muted)}
+
+/* responsive */
+@media (max-width:1000px){
+  .form-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-output{grid-template-columns:repeat(2,1fr)}
+  .hero-right{display:none}
+}
+@media (max-width:640px){
+  .form-grid{grid-template-columns:1fr}
+  .grid-output{grid-template-columns:1fr}
+  .header-actions{gap:4px}
+}
